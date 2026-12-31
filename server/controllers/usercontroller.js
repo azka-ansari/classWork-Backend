@@ -31,16 +31,17 @@ const registerUser = async (req, res) => {
 
 
     try {
-        console.log(req.body)
+       
         const { userName, userEmail, userPassword } = req.body
 
         const salt = await bcrypt.genSalt(10)
 
         const password = await bcrypt.hash(userPassword, salt)
 
-        console.log(password)
+        console.log(userPassword)
 
         const user = await User.create({
+       
             name: userName,
             email: userEmail,
             password
@@ -69,6 +70,7 @@ const loginUser = async (req, res) => {
     try {
 
         const { userEmail, userPassword } = req.body
+        console.log(userPassword);
 
         const { password, email, _id } = await User.findOne({
             email: userEmail
@@ -85,6 +87,7 @@ const loginUser = async (req, res) => {
 
 
         const result = await bcrypt.compare(userPassword, password)
+      
 
         if (!result) {
             res.status(500).json({

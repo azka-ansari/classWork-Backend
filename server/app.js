@@ -2,6 +2,8 @@
 import express from 'express';
 import connectDB from './config/db.js';
 import userRoutes from "./routes/userRoutes.js"
+import userPosts from "./routes/userPosts.js"
+import  auth from "./middleware/auth.js";
 import cors from "cors"
 const app = express()
 const port = 5000
@@ -24,6 +26,7 @@ app.use(cors(
 
 app.use(express.json())
 app.use("/auth", userRoutes)
+app.use("/post",auth, userPosts)
 // /auth/signup
 // /auth/login
 // /auth/logout
