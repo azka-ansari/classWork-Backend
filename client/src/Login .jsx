@@ -1,11 +1,14 @@
 import React, { useRef } from 'react'
 import axios from "axios"
+import Form from 'react-bootstrap/Form'
+import Button from 'react-bootstrap/Button'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
 
   const email = useRef()
   const password = useRef()
-
+  const navigate = useNavigate()
   const handleSubmit = async (event) => {
     event.preventDefault()
 
@@ -30,7 +33,7 @@ const Login = () => {
       const data = response.data
 
       console.log(data)
-      localStorage.setItem("token",data?.token)
+      localStorage.setItem("token", data?.token)
 
     } catch (error) {
       console.log(
@@ -40,53 +43,48 @@ const Login = () => {
   }
 
   return (
-    <div>
-      <section>
+    <section>
+      <div className="main-countainer">
 
-        <div style={{
-          width: "100%",
-          height: "100vh",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center"
-        }}>
+        <Form onSubmit={handleSubmit} className="login-form">
 
-          <form action="" onSubmit={handleSubmit}>
+          <h2 className="text-center mb-4">Welcome Back!</h2>
 
-            <label>
-              User Email
-              <input
-                type="email"
-                ref={email}
-                required
-              />
-            </label>
+          <Form.Group className="mb-4">
+            <Form.Label>User Email</Form.Label>
+            <Form.Control
+              type="email"
+              placeholder="Enter your email"
+              ref={email}
+              required
+            />
+          </Form.Group>
 
-            <br />
-            <br />
+          <Form.Group className="mb-4">
+            <Form.Label>User Password</Form.Label>
+            <Form.Control
+              type="password"
+              placeholder="Enter your password"
+              ref={password}
+              required
+            />
+          </Form.Group>
 
-            <label>
-              User Password
-              <input
-                type="password"
-                ref={password}
-                required
-              />
-            </label>
+          <Button type="submit" className="loginButton">
+            Login
+          </Button>
 
-            <br />
-            <br />
+          <p className="text-center mt-3">
+            Don't have an account?
+            <span onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
+              Signup
+            </span>
+          </p>
 
-            <button type="submit">
-              Login
-            </button>
+        </Form>
 
-          </form>
-
-        </div>
-
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }
 

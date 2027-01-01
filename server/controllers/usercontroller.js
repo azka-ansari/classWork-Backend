@@ -33,6 +33,7 @@ const registerUser = async (req, res) => {
     try {
        
         const { userName, userEmail, userPassword } = req.body
+        
 
         const salt = await bcrypt.genSalt(10)
 
@@ -65,8 +66,6 @@ const registerUser = async (req, res) => {
 
 
 const loginUser = async (req, res) => {
-
-
     try {
 
         const { userEmail, userPassword } = req.body

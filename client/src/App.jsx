@@ -1,18 +1,15 @@
-import React from 'react'
-import Signup from './Signup'
-import Login from './Login '
+import Signup from './Signup.jsx'
+import Login from './Login .jsx'
+import { Routes, Route } from 'react-router-dom'
 
 const App = () => {
-
-
   return (
     <>
-
-    <Signup />
-    <Login />
-
+      <Routes>
+        <Route path="/" element={<Signup />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
     </>
-
   )
 }
 
